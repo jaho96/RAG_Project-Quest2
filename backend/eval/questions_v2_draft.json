@@ -1,0 +1,469 @@
+[
+  {
+    "id": "q001",
+    "question": "랜덤 포레스트가 무엇인지 알려줘",
+    "category": "concept",
+    "source_group": "ml",
+    "source_docs": [
+      "머신러닝교과서ch3.pdf"
+    ],
+    "seed_chunk_ids": [
+      "c707859b-b4e3-46b3-81ae-8058b352c700_2"
+    ],
+    "evidence_scope": "single_chunk",
+    "evaluation_purpose": "기존 질문. 정답이 1개뿐인 개념 질문"
+  },
+  {
+    "id": "q002",
+    "question": "과대적합을 줄이는 방법은 뭐야?",
+    "category": "method",
+    "source_group": "ml",
+    "source_docs": [
+      "머신러닝교과서ch3.pdf",
+      "머신러닝교과서ch4.pdf",
+      "머신러닝교과서ch6.pdf",
+      "머신러닝교과서ch7.pdf"
+    ],
+    "seed_chunk_ids": [
+      "c707859b-b4e3-46b3-81ae-8058b352c700_1",
+      "c707859b-b4e3-46b3-81ae-8058b352c700_2",
+      "7fbb5bb0-9d35-415a-bacc-b36c520e9c97_1",
+      "7fbb5bb0-9d35-415a-bacc-b36c520e9c97_2",
+      "de161318-e2a7-412c-b13e-6c9591a5d4ff_1",
+      "61ee1117-df01-48df-b3e4-ef5a356b31dd_0"
+    ],
+    "evidence_scope": "multi_doc",
+    "evaluation_purpose": "기존 질문. 여러 챕터에 흩어진 방법"
+  },
+  {
+    "id": "q003",
+    "question": "에이전트 엔지니어링에서 도구 호출은 어떻게 설계해?",
+    "category": "method",
+    "source_group": "agent",
+    "source_docs": [
+      "에이전트_엔지니어링2.pdf"
+    ],
+    "seed_chunk_ids": [
+      "45aa07a2-5e3b-471d-872c-a5905ee86f0b_1",
+      "45aa07a2-5e3b-471d-872c-a5905ee86f0b_2",
+      "45aa07a2-5e3b-471d-872c-a5905ee86f0b_3",
+      "45aa07a2-5e3b-471d-872c-a5905ee86f0b_4",
+      "45aa07a2-5e3b-471d-872c-a5905ee86f0b_6",
+      "45aa07a2-5e3b-471d-872c-a5905ee86f0b_7",
+      "45aa07a2-5e3b-471d-872c-a5905ee86f0b_8"
+    ],
+    "evidence_scope": "multi_chunk",
+    "evaluation_purpose": "기존 질문. 정답이 많은 다중 청크 설계 질문"
+  },
+  {
+    "id": "q004",
+    "question": "클로드 코드에서 슬래시 명령어는 어떻게 사용해?",
+    "category": "term",
+    "source_group": "claude_code",
+    "source_docs": [
+      "클로드코드_20260111.pdf"
+    ],
+    "seed_chunk_ids": [
+      "caec6371-48c0-4790-a664-2271e22d2cc9_4",
+      "caec6371-48c0-4790-a664-2271e22d2cc9_6",
+      "caec6371-48c0-4790-a664-2271e22d2cc9_10",
+      "caec6371-48c0-4790-a664-2271e22d2cc9_12",
+      "caec6371-48c0-4790-a664-2271e22d2cc9_13",
+      "caec6371-48c0-4790-a664-2271e22d2cc9_14",
+      "caec6371-48c0-4790-a664-2271e22d2cc9_15",
+      "caec6371-48c0-4790-a664-2271e22d2cc9_16",
+      "caec6371-48c0-4790-a664-2271e22d2cc9_17",
+      "caec6371-48c0-4790-a664-2271e22d2cc9_18",
+      "caec6371-48c0-4790-a664-2271e22d2cc9_44",
+      "caec6371-48c0-4790-a664-2271e22d2cc9_46",
+      "caec6371-48c0-4790-a664-2271e22d2cc9_66"
+    ],
+    "evidence_scope": "multi_chunk",
+    "evaluation_purpose": "기존 질문. 키워드 불일치 사례"
+  },
+  {
+    "id": "q005",
+    "question": "서포트 벡터 머신의 마진에 대해 설명해줘",
+    "category": "concept",
+    "source_group": "ml",
+    "source_docs": [
+      "머신러닝교과서ch3.pdf"
+    ],
+    "seed_chunk_ids": [
+      "c707859b-b4e3-46b3-81ae-8058b352c700_1"
+    ],
+    "evidence_scope": "single_chunk",
+    "evaluation_purpose": "기존 질문. 정답 1개의 이진형 개념 질문"
+  },
+  {
+    "id": "q006",
+    "question": "AI 에이전트란 무엇인가요?",
+    "category": "concept",
+    "source_group": "agent",
+    "source_docs": [
+      "에이전트_엔지니어링1.pdf"
+    ],
+    "seed_chunk_ids": [
+      "8fbebb97-5e3e-47af-9967-0c8550a05cf1_0"
+    ],
+    "evidence_scope": "single_chunk",
+    "evaluation_purpose": "단일 청크 개념 질문 (다른 문서에 보조 언급 있음)"
+  },
+  {
+    "id": "q007",
+    "question": "LLM의 환각 현상은 무엇이고 왜 생기나요?",
+    "category": "concept",
+    "source_group": "rag_llm",
+    "source_docs": [
+      "LLM_ch1_2.pdf"
+    ],
+    "seed_chunk_ids": [
+      "599bc835-4df6-417e-857a-0e990e8e7f9c_4"
+    ],
+    "evidence_scope": "single_chunk",
+    "evaluation_purpose": "단일 청크 개념 질문 (다른 문서에 보조 언급 있음)"
+  },
+  {
+    "id": "q008",
+    "question": "데이터 모델링에서 엔티티는 무엇이고 어떤 조건을 갖춰야 하나요?",
+    "category": "concept",
+    "source_group": "db",
+    "source_docs": [
+      "DB모델링_all_ppt.pdf"
+    ],
+    "seed_chunk_ids": [
+      "aa03eecd-3b5a-46c9-90ab-458b91c7048d_0",
+      "aa03eecd-3b5a-46c9-90ab-458b91c7048d_1"
+    ],
+    "evidence_scope": "overlap_pair",
+    "evaluation_purpose": "오버랩 쌍의 이중 정답 개념 질문"
+  },
+  {
+    "id": "q009",
+    "question": "데이터에 누락된 값이 있을 때는 어떻게 처리하나요?",
+    "category": "method",
+    "source_group": "ml",
+    "source_docs": [
+      "머신러닝교과서ch4.pdf"
+    ],
+    "seed_chunk_ids": [
+      "7fbb5bb0-9d35-415a-bacc-b36c520e9c97_0"
+    ],
+    "evidence_scope": "single_chunk",
+    "evaluation_purpose": "단일 청크 절차 질문"
+  },
+  {
+    "id": "q010",
+    "question": "에이전트를 실제 서비스에 내놓기 전에 어떤 순서로 검증하고 배포해야 하나요?",
+    "category": "method",
+    "source_group": "agent",
+    "source_docs": [
+      "에이전트_엔지니어링1.pdf"
+    ],
+    "seed_chunk_ids": [
+      "8fbebb97-5e3e-47af-9967-0c8550a05cf1_9",
+      "8fbebb97-5e3e-47af-9967-0c8550a05cf1_10"
+    ],
+    "evidence_scope": "multi_chunk",
+    "evaluation_purpose": "인접 청크 절차 질문"
+  },
+  {
+    "id": "q011",
+    "question": "클로드 코드로 E2E 테스트를 만들려면 어떤 순서로 진행하면 되나요?",
+    "category": "method",
+    "source_group": "claude_code",
+    "source_docs": [
+      "클로드코드_20260111.pdf"
+    ],
+    "seed_chunk_ids": [
+      "caec6371-48c0-4790-a664-2271e22d2cc9_48",
+      "caec6371-48c0-4790-a664-2271e22d2cc9_49"
+    ],
+    "evidence_scope": "multi_chunk",
+    "evaluation_purpose": "인접 청크 절차 질문 (q004의 슬래시 명령어 주제와 접점)"
+  },
+  {
+    "id": "q012",
+    "question": "메모리를 초과하는 대용량 텍스트에서 CountVectorizer 대신 써야 하는 것은 무엇인가요?",
+    "category": "term",
+    "source_group": "ml",
+    "source_docs": [
+      "머신러닝교과서ch8.pdf"
+    ],
+    "seed_chunk_ids": [
+      "78a2bb44-a6a5-4ebd-a9cb-de3e3bed6ff8_1",
+      "78a2bb44-a6a5-4ebd-a9cb-de3e3bed6ff8_2"
+    ],
+    "evidence_scope": "overlap_pair",
+    "evaluation_purpose": "정확 일치 용어 질문"
+  },
+  {
+    "id": "q013",
+    "question": "git worktree를 만들 때 새 브랜치 이름까지 같이 지정하려면 어떤 옵션을 쓰나요?",
+    "category": "term",
+    "source_group": "claude_code",
+    "source_docs": [
+      "클로드코드_20260111.pdf"
+    ],
+    "seed_chunk_ids": [
+      "caec6371-48c0-4790-a664-2271e22d2cc9_61"
+    ],
+    "evidence_scope": "single_chunk",
+    "evaluation_purpose": "옵션 단위 정확 용어 질문"
+  },
+  {
+    "id": "q014",
+    "question": "등록한 MCP 서버가 정상 연결됐는지 터미널에서 확인하는 명령어는 무엇인가요?",
+    "category": "term",
+    "source_group": "claude_code",
+    "source_docs": [
+      "클로드코드_20260111.pdf"
+    ],
+    "seed_chunk_ids": [
+      "caec6371-48c0-4790-a664-2271e22d2cc9_28"
+    ],
+    "evidence_scope": "single_chunk",
+    "evaluation_purpose": "명령어 단일 청크 질문"
+  },
+  {
+    "id": "q015",
+    "question": "PydanticOutputParser에서 출력 형식을 지정할 때 쓰는 메서드는 무엇인가요?",
+    "category": "term",
+    "source_group": "rag_llm",
+    "source_docs": [
+      "rag시스템구축하기_final.pdf"
+    ],
+    "seed_chunk_ids": [
+      "133d7f29-e10d-462b-8d3f-fed61c6ca6e6_5",
+      "133d7f29-e10d-462b-8d3f-fed61c6ca6e6_6"
+    ],
+    "evidence_scope": "overlap_pair",
+    "evaluation_purpose": "영문 식별자와 한국어 조사가 섞인 질문, 띄어쓰기가 거의 없는 문서"
+  },
+  {
+    "id": "q016",
+    "question": "PCA와 LDA는 어떤 점이 다른가요?",
+    "category": "compare",
+    "source_group": "ml",
+    "source_docs": [
+      "머신러닝교과서ch5.pdf"
+    ],
+    "seed_chunk_ids": [
+      "bf0dea7b-a8af-4a52-b79b-9d8029649177_0",
+      "bf0dea7b-a8af-4a52-b79b-9d8029649177_1"
+    ],
+    "evidence_scope": "overlap_pair",
+    "evaluation_purpose": "오버랩 쌍 비교 질문"
+  },
+  {
+    "id": "q017",
+    "question": "경사 하강법, 확률적 경사 하강법, 미니배치는 무엇이 다르고 언제 쓰는 게 좋은가요?",
+    "category": "compare",
+    "source_group": "ml",
+    "source_docs": [
+      "머신러닝교과서ch1_ch2.pdf"
+    ],
+    "seed_chunk_ids": [
+      "a0bdbde3-e345-4ac1-8e17-e8be35a46142_5"
+    ],
+    "evidence_scope": "single_chunk",
+    "evaluation_purpose": "단일 청크 3자 비교 질문"
+  },
+  {
+    "id": "q018",
+    "question": "에이전트 학습에서 모수적 학습과 비모수적 학습은 무엇이 다른가요?",
+    "category": "compare",
+    "source_group": "agent",
+    "source_docs": [
+      "에이전트_엔지니어링2.pdf"
+    ],
+    "seed_chunk_ids": [
+      "45aa07a2-5e3b-471d-872c-a5905ee86f0b_14"
+    ],
+    "evidence_scope": "multi_chunk",
+    "evaluation_purpose": "동음이의 함정 질문 (ML ch3의 모수/비모수 모델과 용어만 같음)"
+  },
+  {
+    "id": "q019",
+    "question": "RNN과 트랜스포머는 어떤 차이가 있나요?",
+    "category": "compare",
+    "source_group": "rag_llm",
+    "source_docs": [
+      "LLM_ch1_2.pdf"
+    ],
+    "seed_chunk_ids": [
+      "599bc835-4df6-417e-857a-0e990e8e7f9c_2",
+      "599bc835-4df6-417e-857a-0e990e8e7f9c_5"
+    ],
+    "evidence_scope": "multi_chunk",
+    "evaluation_purpose": "다중 청크 비교 질문"
+  },
+  {
+    "id": "q020",
+    "question": "엔티티 통합에서 일반화와 특수화는 어떻게 다른가요?",
+    "category": "compare",
+    "source_group": "db",
+    "source_docs": [
+      "DB모델링_all_ppt.pdf"
+    ],
+    "seed_chunk_ids": [
+      "aa03eecd-3b5a-46c9-90ab-458b91c7048d_7",
+      "aa03eecd-3b5a-46c9-90ab-458b91c7048d_8"
+    ],
+    "evidence_scope": "overlap_pair",
+    "evaluation_purpose": "오버랩 쌍 비교 질문"
+  },
+  {
+    "id": "q021",
+    "question": "스팸 필터 같은 걸 만들 땐 정확도만 높다고 좋은 게 아니라던데 왜 그런 거야?",
+    "category": "colloquial",
+    "source_group": "ml",
+    "source_docs": [
+      "머신러닝교과서ch6.pdf"
+    ],
+    "seed_chunk_ids": [
+      "de161318-e2a7-412c-b13e-6c9591a5d4ff_2",
+      "de161318-e2a7-412c-b13e-6c9591a5d4ff_3"
+    ],
+    "evidence_scope": "overlap_pair",
+    "evaluation_purpose": "구어체 질문, 질문 어휘와 본문 어휘가 다름"
+  },
+  {
+    "id": "q022",
+    "question": "그냥 코드로 짜면 되는 일이랑 진짜 에이전트까지 써야 하는 일은 어떻게 구분해?",
+    "category": "colloquial",
+    "source_group": "agent",
+    "source_docs": [
+      "에이전트_엔지니어링1.pdf"
+    ],
+    "seed_chunk_ids": [
+      "8fbebb97-5e3e-47af-9967-0c8550a05cf1_2"
+    ],
+    "evidence_scope": "multi_chunk",
+    "evaluation_purpose": "구어체 기준 질문"
+  },
+  {
+    "id": "q023",
+    "question": "클로드한테 방법만 알려 달라고 했는데 갑자기 사이트 전체를 만들어 버려. 이건 어떻게 막아?",
+    "category": "colloquial",
+    "source_group": "claude_code",
+    "source_docs": [
+      "클로드코드_20260111.pdf"
+    ],
+    "seed_chunk_ids": [
+      "caec6371-48c0-4790-a664-2271e22d2cc9_35"
+    ],
+    "evidence_scope": "multi_chunk",
+    "evaluation_purpose": "구어체, 증상을 원인과 대응에 연결하는 질문"
+  },
+  {
+    "id": "q024",
+    "question": "문서를 쪼갤 때 일부러 겹치게 자르는 이유가 뭐야?",
+    "category": "colloquial",
+    "source_group": "rag_llm",
+    "source_docs": [
+      "rag시스템구축하기_final.pdf"
+    ],
+    "seed_chunk_ids": [
+      "133d7f29-e10d-462b-8d3f-fed61c6ca6e6_9"
+    ],
+    "evidence_scope": "multi_chunk",
+    "evaluation_purpose": "구어체, 짧은 언급이 여러 청크에 분산, 띄어쓰기가 거의 없는 문서"
+  },
+  {
+    "id": "q025",
+    "question": "정규화해 놨는데 조회가 너무 느리면 어떻게 해야 해?",
+    "category": "colloquial",
+    "source_group": "db",
+    "source_docs": [
+      "DB모델링_all_ppt.pdf"
+    ],
+    "seed_chunk_ids": [
+      "aa03eecd-3b5a-46c9-90ab-458b91c7048d_3",
+      "aa03eecd-3b5a-46c9-90ab-458b91c7048d_11"
+    ],
+    "evidence_scope": "multi_chunk",
+    "evaluation_purpose": "구어체 다중 청크 질문"
+  },
+  {
+    "id": "q026",
+    "question": "교차 검증이 무엇인지와, 하이퍼파라미터를 찾을 때 그리드 서치와 랜덤 서치가 어떻게 다른지 같이 설명해 줘.",
+    "category": "composite",
+    "source_group": "ml",
+    "source_docs": [
+      "머신러닝교과서ch6.pdf"
+    ],
+    "seed_chunk_ids": [
+      "de161318-e2a7-412c-b13e-6c9591a5d4ff_0",
+      "de161318-e2a7-412c-b13e-6c9591a5d4ff_1"
+    ],
+    "evidence_scope": "multi_chunk",
+    "evaluation_purpose": "하위 질문별 근거가 서로 다른 청크에 있는 복합 질문"
+  },
+  {
+    "id": "q027",
+    "question": "특성 스케일을 표준화하면 경사 하강법 학습이 어떻게 달라지는지, 그리고 정규화와는 뭐가 다르고 어떤 알고리즘엔 필요 없는지 알려줘.",
+    "category": "composite",
+    "source_group": "ml",
+    "source_docs": [
+      "머신러닝교과서ch1_ch2.pdf",
+      "머신러닝교과서ch4.pdf"
+    ],
+    "seed_chunk_ids": [
+      "a0bdbde3-e345-4ac1-8e17-e8be35a46142_5",
+      "7fbb5bb0-9d35-415a-bacc-b36c520e9c97_1"
+    ],
+    "evidence_scope": "multi_doc",
+    "evaluation_purpose": "서로 다른 문서에 근거가 나뉜 복합 질문 (정규화 동음이의 함정 포함)"
+  },
+  {
+    "id": "q028",
+    "question": "대화가 길어져 컨텍스트 윈도우가 넘칠 때 에이전트는 과거 정보를 어떻게 다루고, 장기 기억은 어디에 어떤 방식으로 저장하는 게 좋아?",
+    "category": "composite",
+    "source_group": "agent",
+    "source_docs": [
+      "에이전트_엔지니어링2.pdf",
+      "에이전트_엔지니어링1.pdf"
+    ],
+    "seed_chunk_ids": [
+      "45aa07a2-5e3b-471d-872c-a5905ee86f0b_10",
+      "45aa07a2-5e3b-471d-872c-a5905ee86f0b_11",
+      "8fbebb97-5e3e-47af-9967-0c8550a05cf1_6"
+    ],
+    "evidence_scope": "multi_doc",
+    "evaluation_purpose": "다중 청크와 다중 문서에 걸친 복합 질문"
+  },
+  {
+    "id": "q029",
+    "question": "RAG에서 문서를 청크로 나누는 방식, 임베딩 모델, 벡터스토어는 각각 어떤 종류가 있어?",
+    "category": "composite",
+    "source_group": "rag_llm",
+    "source_docs": [
+      "rag시스템구축하기_final.pdf"
+    ],
+    "seed_chunk_ids": [
+      "133d7f29-e10d-462b-8d3f-fed61c6ca6e6_9",
+      "133d7f29-e10d-462b-8d3f-fed61c6ca6e6_10",
+      "133d7f29-e10d-462b-8d3f-fed61c6ca6e6_11",
+      "133d7f29-e10d-462b-8d3f-fed61c6ca6e6_12"
+    ],
+    "evidence_scope": "multi_chunk",
+    "evaluation_purpose": "단계별 근거가 나뉜 복합 질문, 띄어쓰기가 거의 없는 문서"
+  },
+  {
+    "id": "q030",
+    "question": "개념 모델링 단계에서는 무슨 일을 하고, 그 결과가 논리 모델링으로 어떻게 이어지나요?",
+    "category": "composite",
+    "source_group": "db",
+    "source_docs": [
+      "DB모델링_all_ppt.pdf"
+    ],
+    "seed_chunk_ids": [
+      "aa03eecd-3b5a-46c9-90ab-458b91c7048d_4",
+      "aa03eecd-3b5a-46c9-90ab-458b91c7048d_5",
+      "aa03eecd-3b5a-46c9-90ab-458b91c7048d_6"
+    ],
+    "evidence_scope": "multi_chunk",
+    "evaluation_purpose": "연속된 다중 청크 복합 질문"
+  }
+]
