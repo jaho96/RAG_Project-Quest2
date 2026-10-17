@@ -125,7 +125,8 @@ def search(query_embedding: list[float], query_text: str = "", top_k: int = 5,
                            ts_rank(content_tsv, to_tsquery('simple', %s)) AS score
                     FROM document_chunks
                     WHERE content_tsv @@ to_tsquery('simple', %s)
-                    ORDER BY score DESC
+                    ORDER BY score DESC,
+                             filename COLLATE "C", chunk_index, chunk_id COLLATE "C"
                     LIMIT %s
                 """, (words, words, fetch))
 
@@ -155,7 +156,10 @@ def search(query_embedding: list[float], query_text: str = "", top_k: int = 5,
         if row_data:
             scored.append((rrf, row_data))
 
-    scored.sort(key=lambda x: x[0], reverse=True)
+    # RRF 점수 내림차순. 동점은 (filename, chunk_index, chunk_id)로 고정한다.
+    # all_ids 는 set 이라 순회 순서가 PYTHONHASHSEED 에 따라 달라지므로, 점수만으로 정렬하면
+    # 동점 청크의 순서와 top_k 경계의 구성이 실행마다 바뀐다.
+    scored.sort(key=lambda x: (-x[0], x[1]["filename"], x[1]["chunk_index"], x[1]["chunk_id"]))
 
     # RRF 점수를 0~1로 정규화 — 벡터+키워드 양쪽 1위면 1.0
     return [
