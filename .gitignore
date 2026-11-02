@@ -32,3 +32,11 @@ Thumbs.db
 
 # 벤치마크 실행 결과
 backend/benchmark_result.json
+
+# 쿼리 생성(generate_queries.py) 체크포인트·백업·임시 파일 (기본 출력 위치: backend/eval/)
+# 최종 쿼리 파일(queries_v2_<모델>.json)과 질문·GT 파일은 평가 입력이므로 무시하지 않는다.
+backend/eval/*.checkpoint.json
+backend/eval/*.checkpoint.json.bak
+backend/eval/*.checkpoint.json.tmp
+backend/eval/queries_v2_*.json.bak
+backend/eval/queries_v2_*.json.tmp
