@@ -3,7 +3,7 @@
 이 폴더는 RAG 검색 성능 개선 작업의 **문제 발견 → 원인 분석 → 실험 → 검증 → 적용 → 후속 작업**을 한 곳에서 누적 관리한다.
 
 - `2026-10-26`은 이 관리 체계를 처음 만든 날짜다. 앞으로도 날짜별 상위 폴더를 새로 만들지 않고 이 폴더에서 누적한다. 개별 실험 날짜는 각 실험 문서 안에 적는다.
-- 최종 갱신: 2026-10-26 (작성 기준 HEAD `c6e5d82`, `origin/main`보다 1커밋 앞섬)
+- 최종 갱신: 2026-11-02 (작성 기준 HEAD `075f877`. 2026-10-26 최초 작성 시점 HEAD는 `c6e5d82`). 2026-10-27 이후의 평가 자료(GT v2, 쿼리 생성, 30문항 Baseline)는 대부분 Git 밖 **[로컬 전용]** 이다
 - 이 문서는 **현재 상태 요약**이다. 문제별 이력은 [improvement-history.md](improvement-history.md), 실험 상세는 [experiments/](experiments/README.md)에 있다.
 
 ## 읽는 법: 근거 표기
@@ -21,6 +21,8 @@
 그 밖에 이번 정리 과정에서 확인한 **로컬 DB 조회 결과**(저장 파일 없음)는 `[로컬 DB 조회]`로 표기한다.
 
 로컬 전용 자료는 저장소에 복사하지 않았다. 이 문서의 로컬 전용 수치는 해당 파일을 직접 읽어 대조한 값이며, 저장소만 받은 사람은 재확인할 수 없다.
+
+2026-10-27 이후 자료의 위치(모두 **[로컬 전용]**; `<rag_eval_results>`는 위 표의 [로컬 전용] 항목에 적힌 개발자 PC의 `rag_eval_results` 폴더이며 경로는 환경마다 다르다): GT v2 구축·검토 `<rag_eval_results>\2026-10-27-gt-v2\`, Rewrite·HyDE 30문항 `...\2026-10-27-terra-v2-generation\`, q027 재생성 `...\2026-10-29-q027-regen\`, **30문항 잠정 Baseline 결과·보고서 `...\2026-11-02-baseline-gtv2-provisional\`**. 이 폴더를 이동·삭제하면 아래 문서의 근거가 사라진다. Baseline 실행 시점(HEAD `075f877`)에는 `backend/generate_queries.py`, `backend/merge_eval_set.py`, `backend/tests/test_generate_queries.py`가 Git에 추적되지 않았고 `backend/eval/questions_v2_draft.json`의 q027 수정도 커밋되지 않았다. 이들은 이후 커밋에 추가됐으므로 현재 상태는 `git log -- <파일>`로 확인한다.
 
 ### Scratchpad 유실 및 복원 기록 (2026-10-26)
 
@@ -95,7 +97,13 @@
 | [RI-008](improvement-history.md#ri-008--rewritehyde-효과-미분리와-생성-재현성) | Rewrite·HyDE 효과 미분리와 생성 재현성 | 미검증 |
 | [RI-009](improvement-history.md#ri-009--청킹-설정-변경-이력과-청크-중복혼합-주제) | 청킹 설정 변경 이력과 청크 중복·혼합 주제 | 추가 검증 필요 |
 | [RI-010](improvement-history.md#ri-010--평가-조건과-서비스-조건의-차이) | 평가 조건과 서비스 조건의 차이 | 설계상 한계 · 추가 검증 필요 |
-| [RI-011](improvement-history.md#ri-011--평가셋-확장과-쿼리-생성-중단) | 평가셋 확장과 쿼리 생성 중단 | 진행 중 |
+| [RI-011](improvement-history.md#ri-011--평가셋-30문항-확장과-baseline-측정) | 평가셋 30문항 확장과 Baseline 측정 | 잠정 Baseline 측정 완료 · 후속 개선 미착수 |
+
+### 3-5. 측정만 수행 (개선 아님)
+
+| 작업 | 결과 요약 | 문서 |
+|---|---|---|
+| 30문항 GT v2 Vector-only vs Hybrid 잠정 Baseline (2026-11-02) | 평균 차이 작음, 모든 지표의 탐색적 95% 구간이 0을 포함. Hybrid 우월성 미확인. 코드 변경 없음 | [RI-011-E1](experiments/RI-011-E1-gt-v2-30q-provisional-baseline.md) |
 
 ## 4. 기존 5문항 평가 결과 (요약)
 
@@ -110,33 +118,59 @@ macro 평균, 5문항, 같은 저장 순위를 두 정답 기준으로 채점. �
 - **평가 질문이 5개뿐**이라 특정 질문(q003, q004)이 평균을 좌우하며 통계적 일반화가 불가능하다. GT v1은 모델이 판정했고 독립적인 사람 검증이 없다.
 - 출처: [Git] `eval/questions.json`(GT v0), `eval/questions_gt_v1.json`(GT v1) + [로컬 전용] `gt_v1_offline_eval/offline_eval_results.json`(수치 계산 결과).
 
+## 4-2. 30문항 GT v2 잠정 Baseline 결과 (2026-11-02)
+
+> **잠정 결과**다. 위 4절의 5문항 결과(GT v0/v1)와 **직접 비교하지 않는다**(질문 수, 정답 기준, 쿼리 생성 모델이 모두 다름). 상세와 조건은 [RI-011-E1](experiments/RI-011-E1-gt-v2-30q-provisional-baseline.md).
+
+30문항 macro 평균, 순서: Recall@5 / Recall@10 / MRR@10 / nDCG@5 / nDCG@10.
+
+| 방식 | 값 |
+|---|---|
+| Vector-only | 0.655 / 0.764 / 0.756 / 0.669 / 0.710 |
+| Hybrid + RRF | 0.686 / 0.752 / 0.767 / 0.704 / 0.716 |
+| Hybrid − Vector | +0.031 / −0.011 / +0.011 / +0.036 / +0.005 |
+
+- 두 방식의 평균 차이는 작고, 모든 지표의 탐색적 95% 부트스트랩 구간이 0을 포함한다. **Hybrid의 전반적인 우월성은 확인되지 않았다.**
+- 질문별 nDCG@10은 개선 13개, 동일 6개, 악화 11개다. Hybrid의 Top-10 교체에서 정답(1·2점) 19개가 진입하고 23개가 이탈했다.
+- 사례: q009는 키워드 검색이 정답 발견에 기여했고, q029는 Vector가 찾은 정답 3개가 Hybrid Top-10에서 밀려났다.
+- **GT 한계**: GT v2는 모델이 판정한 **잠정 평가 데이터셋**이다. 양성 220건은 추가 의미 검토를 마쳤지만 경계 78쌍은 미확정이고, 0점 5,390건의 정답 누락 검증·독립적인 사람 검증·검색 결과 Pooling은 수행하지 않았다. q023의 승인된 변경과 일부 판정본 병합 규칙은 미반영·미확정이다.
+- Vector-only는 질문 원문이 아닌 HyDE 임베딩을 쓰고, Rewrite·HyDE 생성 모델(`gpt-5.6-terra`)은 서비스 기본 모델(Gemini 2.5 Flash)과 다르다. 유형당 5문항이라 유형별 결과를 일반화하지 않는다.
+- 출처: [로컬 전용] `<rag_eval_results>\2026-11-02-baseline-gtv2-provisional\`의 `retrieval_eval_result.json`(해시 앞 16자 `4c53b7653e47de49`), 보고서 3종.
+
 ## 5. 현재 진행 중인 작업
 
 | 작업 | 상태 |
 |---|---|
-| 평가 질문 5 → 30 확장: 질문 설계 | 완료, 로컬 커밋 `c6e5d82`(push 전) [Git] — [questions_v2_draft.json](../../backend/eval/questions_v2_draft.json) |
-| Query Rewrite·HyDE 생성 | 진행 중(3/25 완료: q006~q008), Gemini 429로 q009에서 중단. 체크포인트 원본은 유실되어 대화 기록에서 재구성한 사본만 있음 [로컬 전용·대화 기록에서 복원] |
-| Gemini 429 원인 | **확인되지 않음**(오류 원문이 300자로 잘려 분당/일일 한도 구분 불가) |
-| 생성 스크립트·체크포인트 개선 | 완료(Mock 테스트 12개 통과), 실제 API로는 아직 검증 안 됨. Scratchpad 원본은 유실, 복원본으로 Mock 테스트 재확인 [로컬 전용·대화 기록에서 복원] |
-| 기존 GT 사람 검증 | 미착수 |
-| 신규 GT(q006~q030) 구축 | 미착수 |
-| 30문항 Baseline 평가 | **미착수 — 결과 없음** |
+| 평가 질문 5 → 30 확장: 질문 설계 | 완료, 커밋 `c6e5d82` [Git] — [questions_v2_draft.json](../../backend/eval/questions_v2_draft.json). q027은 2026-10-29에 수정된 문장이다(Baseline 실행 시점(HEAD `075f877`)에서는 미커밋이었고 이후 커밋에 반영) |
+| Query Rewrite·HyDE 생성 | **완료(30/30)**: OpenAI `gpt-5.6-terra`, 2026-10-27. q027은 질문 수정 후 2026-10-29에 재생성 [로컬 전용]. (과거 이력: 2026-10-17 Gemini 429로 q009에서 중단, 3/25 — [RI-011](improvement-history.md#ri-011--평가셋-30문항-확장과-baseline-측정)) |
+| 생성 스크립트·체크포인트 | 사용 완료. `generate_queries.py`는 Baseline 실행 시점(HEAD `075f877`)에는 Git 미추적이었고 이후 커밋에 추가됐다. Scratchpad 원본 유실 건은 복원본 기준 [로컬 전용·대화 기록에서 복원] |
+| GT v2 1차 판정 5,610건 | **완료**(30문항 × 187청크, 모델 판정, 블라인드 라벨) [로컬 전용] |
+| GT v2 양성 220건 의미 검토 | **완료**(유지 219건, 변경 권고 1건: q023 B157, 승인됐으나 미반영) [로컬 전용] |
+| 평가용 GT v2 스냅샷 | **완료**(`gt_v2_snapshot.json`, 검증 311개 통과) [로컬 전용] |
+| 30문항 Vector-only·Hybrid 잠정 Baseline | **측정 완료(잠정)** — [RI-011-E1](experiments/RI-011-E1-gt-v2-30q-provisional-baseline.md) |
+| 경계 78쌍 확정 / 0점 5,390건 누락 검증 / 사람 검증 / Pooling | **미수행** |
+| q023 승인 변경 반영, q005~q009 판정본 병합 규칙 | **미반영·미확정** |
+| 후속 검색 개선(평가 로그 보강, RRF 오프라인 비교 등) | **미구현** — 아래 6절 |
+| Gemini 429 원인 | 끝내 **확인되지 않음**(오류 원문이 300자로 잘려 분당/일일 한도 구분 불가) |
 
-자세한 내용은 [RI-011](improvement-history.md#ri-011--평가셋-확장과-쿼리-생성-중단).
+자세한 내용은 [RI-011](improvement-history.md#ri-011--평가셋-30문항-확장과-baseline-측정).
 
 ## 6. 앞으로의 개선 우선순위
 
-1. **평가 신뢰성 확보** (RI-011, RI-007): 30문항 + 순위를 가린 GT + 사람 검증 표본 → Baseline
-2. **Hybrid 결합 구조** (RI-002, RI-003): 후보 수, RRF 가중치, 키워드 미매칭 처리 — 오프라인 재계산부터
-3. **키워드 한국어 처리** (RI-001, RI-005): 접두 일치·조사 제거 등을 30문항에서 재검증, 무공백 문서 질문 별도 집계
-4. **Rewrite·HyDE 기여도 분리** (RI-008): 질문 원문 임베딩 vs HyDE, Rewrite 유무
-5. **청크 구조** (RI-009): 청크 크기·오버랩 변형은 재색인과 GT 재매핑이 필요해 비용이 크므로 후순위
+30문항 잠정 Baseline([RI-011-E1](experiments/RI-011-E1-gt-v2-30q-provisional-baseline.md))의 측정 결과에 근거한 **후보**다(로컬 전용 `GT_V2_IMPROVEMENT_CANDIDATES.md`의 근거와 우선순위). **모두 미구현이며 효과는 미검증이다.**
 
-> 위 순서는 지금까지의 분석에 근거한 **제안**이며, 각 항목의 개선 효과는 모두 미검증이다. 우선순위의 근거와 실험 설계는 해당 RI 항목의 "다음 작업"에 있다.
+1. **(우선순위 1) 평가 로그 보강 → RRF 오프라인 비교** ([RI-002](improvement-history.md#ri-002--hybrid가-vector-only보다-낮은-평가-점수), [RI-003](improvement-history.md#ri-003--rrf-후보-컷오프와-키워드-미매칭-청크의-불이익)): 평가 결과에 벡터 상위 30과 키워드 분기 상태를 저장하고, RRF 후보 깊이·가중치·결합 방식을 저장된 순위로 오프라인 비교한다. 먼저 현행 설정이 실제 Hybrid 결과를 재현하는지 확인한다.
+2. **(우선순위 2) 키워드 검색 품질과 무공백 문서** ([RI-001](improvement-history.md#ri-001--키워드-검색의-한국어-처리-한계), [RI-005](improvement-history.md#ri-005--pdf-추출-결과의-무공백-문서)): OR 결합·일반 확장어·한국어 표면형 변형을 읽기 전용 오프라인으로 비교하고, q015·q024·q029의 저하 원인을 먼저 가설 검증한다.
+3. **(우선순위 3) Rewrite·HyDE 기여 분리** ([RI-008](improvement-history.md#ri-008--rewritehyde-효과-미분리와-생성-재현성)): 질문 원문 임베딩 vs HyDE, Rewrite 유무. 필요할 경우에 한해 저성능 질문(q009, q023, q024, q025)의 GT 밖 검색 결과를 제한적으로 검토한다.
+4. **평가 신뢰성** ([RI-007](improvement-history.md#ri-007--ground-truth-신뢰성)): 경계 78쌍 확정, 사람 검증 표본, q023 변경 반영 방식은 **사용자 결정 사항**이다. 이번 개선 후보에 포함하지 않았다.
+5. **청크 구조** ([RI-009](improvement-history.md#ri-009--청킹-설정-변경-이력과-청크-중복혼합-주제)): 이번 측정에서 청크 크기·오버랩의 영향을 보여 주는 증거가 없고 재색인과 GT 재매핑 비용이 커서 후보로 올리지 않는다(후순위 유지).
+
+> 위 순서는 지금까지의 분석에 근거한 **제안**이며, 각 항목의 개선 효과는 모두 미검증이다. 평균 차이가 작고 GT가 잠정이므로, 후보는 평균을 올리는 방법이 아니라 질문 단위 현상의 원인을 좁히는 작업으로 읽는다. 우선순위의 근거와 실험 설계는 해당 RI 항목의 "다음 작업"에 있다.
 
 ## 7. 관련 문서
 
 - [improvement-history.md](improvement-history.md) — 문제 발견·해결 이력 (RI-001 ~ RI-011)
+- [experiments/RI-011-E1-gt-v2-30q-provisional-baseline.md](experiments/RI-011-E1-gt-v2-30q-provisional-baseline.md) — 30문항 GT v2 잠정 Baseline
 - [experiments/README.md](experiments/README.md) — 실험 문서 작성 규칙과 목록
 - 평가 프로토콜·스키마: [backend/eval/README.md](../../backend/eval/README.md)
 - 프로젝트 작업 안내: [CLAUDE.md](../../CLAUDE.md)

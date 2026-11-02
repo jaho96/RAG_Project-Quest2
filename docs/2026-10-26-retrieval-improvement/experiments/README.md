@@ -47,5 +47,6 @@
 | RI-004-E1 | RRF·키워드 동점 정렬 결정화 | [RI-004](../improvement-history.md#ri-004--rrf키워드-동점-정렬의-비결정성) | 2026-10-16 ~ 2026-10-17 | 적용(`4afa92c`) | [문서](RI-004-E1-tie-break-determinism.md) |
 | RI-006-E1 | 과거 벤치마크(기본 vs 향상) 재해석 | [RI-006](../improvement-history.md#ri-006--과거-벤치마크-수치의-비교-오류) | 2026-05-04 (재검토 2026-10-17) | 해당 없음(정정) | [문서](RI-006-E1-legacy-benchmark.md) |
 | RI-007-E1 | GT v0 → GT v1 판정 비교 | [RI-007](../improvement-history.md#ri-007--ground-truth-신뢰성) | 2026-10-16 ~ 2026-10-17 | 해당 없음(평가 데이터) | [문서](RI-007-E1-gt-v0-v1-comparison.md) |
+| RI-011-E1 | GT v2 30문항 Vector-only vs Hybrid 잠정 Baseline | [RI-011](../improvement-history.md#ri-011--평가셋-30문항-확장과-baseline-측정) | 2026-11-02 | 해당 없음(평가) | [문서](RI-011-E1-gt-v2-30q-provisional-baseline.md) |
 
-> RI-003, RI-005, RI-008, RI-009, RI-010은 **실험을 수행하지 않았으므로** 실험 문서가 없다. RI-011(30문항 확장)은 개선 실험이 아니라 평가 인프라 작업이므로 [../improvement-history.md](../improvement-history.md)에서만 관리한다.
+> RI-003, RI-005, RI-008, RI-009, RI-010은 **실험을 수행하지 않았으므로** 실험 문서가 없다(RI-003·005·008에는 RI-011-E1의 관찰이 기록되어 있으나 해당 개선 실험은 아니다). RI-011의 30문항 확장 자체는 개선 실험이 아니라 평가 인프라 작업이며 [../improvement-history.md](../improvement-history.md)에서 관리한다. 그 위에서 수행한 잠정 Baseline 측정만 RI-011-E1로 기록했다.
