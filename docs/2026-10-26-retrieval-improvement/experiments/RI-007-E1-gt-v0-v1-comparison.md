@@ -82,7 +82,7 @@ RI-007-E1 — 기존 정답(GT v0)과 모델의 재판정을 비교하고 GT v1�
 
 ## 14. 남은 문제 및 후속 작업
 - 경계 사례와 무작위 표본에 대한 독립적인 사람 검증
-- 신규 25개 질문 GT는 후보를 순위와 무관하게 수집하고 blind 판정으로 구축([RI-011](../improvement-history.md#ri-011--평가셋-확장과-쿼리-생성-중단))
+- 신규 25개 질문 GT는 후보를 순위와 무관하게 수집하고 blind 판정으로 구축([RI-011](../improvement-history.md#ri-011--평가셋-30문항-확장과-baseline-측정))
 
 ## 15. 근거 자료 위치
 - **[Git]** `backend/eval/questions.json`, `backend/eval/questions_gt_v1.json`, `backend/eval/README.md`

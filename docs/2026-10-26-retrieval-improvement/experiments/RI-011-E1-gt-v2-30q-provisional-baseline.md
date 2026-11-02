@@ -76,6 +76,12 @@ q015·q024·q029의 nDCG@10 평균 Vector 0.650 → Hybrid 0.407, 나머지 27�
 ### 11-6. 키워드 분기 점검 (읽기 전용 진단)
 평가와 별도로 같은 키워드 SQL을 질문마다 실행해 확인했다. 30문항 모두 SQL 오류 없음, 빈 쿼리 없음, 매칭 0건 없음. 질문당 매칭 청크 수는 중앙값 67개(187개 중 약 36%, 최소 9, 최대 117)다. 이 점검 범위에서는 Hybrid가 조용히 Vector-only로 대체된 질문이 없다. 평가 실행 자체는 이를 기록하지 않아 실행 시점의 동작을 직접 확인한 것은 아니다. 관련도 2 정답 124개 중 77개가 키워드 상위 30위 안에 있다(벡터 Top-10과 겹침 59, 키워드에만 18).
 
+### 11-7. 질문별 전체 지표와 사후 대조 (2026-11-03 보완)
+- 30문항 각각의 Vector-only·Hybrid 5개 지표와 차이는 [../results/gt_v2_30q_per_question_metrics.csv](../results/gt_v2_30q_per_question_metrics.csv)(`experiment = baseline_gtv2`)에 보존했다. macro 평균과 질문 단위 개선/동일/악화(위 11-1 표의 5개 지표 모두)를 원본 `retrieval_eval_result.json`에서 다시 계산해 **일치**를 확인했다 ([../results/README.md](../results/README.md)).
+- GT 분포 재확인: 판정 파일 30개를 직접 세어 5,610건, 0점 5,390 / 1점 96 / 2점 124, 스냅샷 양성 220건과 일치. 자세한 구축 과정·기준·한계: [../gt-v2-construction-and-criteria.md](../gt-v2-construction-and-criteria.md).
+- **95% 구간은 같은 값으로 재현하지 못했다.** 위 표의 구간은 기존 Baseline 보고서 값이며, 원래 리샘플링 코드와 난수 구현은 찾지 못했다. 같은 시드의 대응 부트스트랩을 다시 해 보면 경계가 최대 약 0.005 다른 비슷한 구간이 나오고 모든 구간이 0을 포함한다는 결론은 같다.
+- 이후 같은 30문항 위에서 진행한 후속 오프라인 실험: [RI-003-E1~E4](README.md#실험-목록). 현행 설정은 바뀌지 않았다.
+
 ## 12. 결과 해석
 - **확인된 사실**: 평균 차이는 작고, 모든 지표의 탐색적 95% 구간이 0을 포함한다. 질문 단위로는 개선·악화가 모두 많다. **Hybrid의 전반적인 우월성은 확인되지 않았다.** 반대로 Hybrid가 더 나쁘다고도 결론낼 수 없다.
 - **가설(미검증)**: ① 질문에 고유한 전문 용어가 있고 문서가 그 용어를 그대로 쓸 때 키워드 분기가 정답을 끌어올린다(q018, q009, q020). ② Rewrite의 일반적 확장어·OR 결합으로 키워드 순위가 약해질 때 RRF가 벡터 정답을 밀어낸다(q001, q011, q029). ③ 무공백 문서에서 키워드 매칭이 약하다(q024, q029). 이번 데이터는 현상만 보여 주며 세 가설 모두 검증하지 않았다.
@@ -87,8 +93,8 @@ q015·q024·q029의 nDCG@10 평균 Vector 0.650 → Hybrid 0.407, 나머지 27�
 
 ## 14. 남은 문제 및 후속 작업
 우선순위는 로컬 전용 `GT_V2_IMPROVEMENT_CANDIDATES.md`를 따른다. 모두 미구현·미검증이다.
-1. (우선순위 1) 평가 로그 보강: 벡터 상위 30과 키워드 분기 상태 저장. 이번에는 벡터 11~30위를 구하지 못했다.
-2. (우선순위 1) RRF 후보 깊이·가중치·결합 방식의 오프라인 비교([RI-003](../improvement-history.md#ri-003--rrf-후보-컷오프와-키워드-미매칭-청크의-불이익)).
+1. (우선순위 1) 평가 로그 보강: 벡터 상위 30과 키워드 분기 상태 저장. 이번에는 벡터 11~30위를 구하지 못했다. → **2026-11-02 구현·검증 완료(미커밋)**: [RI-003-E1](RI-003-E1-search-diagnostics-q009-q029.md), [RI-003-E2](RI-003-E2-offline-rrf-reproduction-30q.md).
+2. (우선순위 1) RRF 후보 깊이·가중치·결합 방식의 오프라인 비교([RI-003](../improvement-history.md#ri-003--rrf-후보-컷오프와-키워드-미매칭-청크의-불이익)). → 가중치([E3](RI-003-E3-rrf-weights-offline.md))와 k([E4](RI-003-E4-rrf-k-offline.md))는 **완료, 적용 근거 없음**. **후보 깊이와 결합 방식은 미수행.**
 3. (우선순위 2) 키워드 검색 품질([RI-001](../improvement-history.md#ri-001--키워드-검색의-한국어-처리-한계)), 무공백 문서 저하 원인 확인([RI-005](../improvement-history.md#ri-005--pdf-추출-결과의-무공백-문서)).
 4. (우선순위 3) Rewrite·HyDE 기여 분리([RI-008](../improvement-history.md#ri-008--rewritehyde-효과-미분리와-생성-재현성)), 필요 시 저성능 질문(q009, q023, q024, q025)의 GT 밖 검색 결과 제한적 검토.
 
@@ -106,5 +112,7 @@ q015·q024·q029의 nDCG@10 평균 Vector 0.650 → Hybrid 0.407, 나머지 27�
 | `GT_V2_PROVISIONAL_BASELINE_REPORT.md` | 상세 보고서 |
 | `GT_V2_EVALUATION_LIMITATIONS.md` | GT 평가 한계 |
 | `GT_V2_IMPROVEMENT_CANDIDATES.md` | 개선 후보와 우선순위 |
+
+[Git] 질문별 지표 보존본: [../results/](../results/README.md). 
 
 그 밖의 입력: [로컬 전용] `<rag_eval_results>\2026-10-27-gt-v2\`(GT v2 유효본 목록·해시는 `GT_V2_BASELINE_READINESS.md`, 변환 스크립트 `build_gt_v2_snapshot.py`, 양성 검토 문서 `GT_V2_Q*_POSITIVE_REVIEW.md`), `...\2026-10-27-terra-v2-generation\`, `...\2026-10-29-q027-regen\`. [Git] `backend/retrieval_eval.py`, `backend/services/vector_store.py`, `backend/eval/questions_v2_draft.json`(q027 수정 포함; Baseline 실행 시점 HEAD `075f877`에서는 미커밋), `backend/merge_eval_set.py`.

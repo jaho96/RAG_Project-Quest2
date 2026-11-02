@@ -48,5 +48,11 @@
 | RI-006-E1 | 과거 벤치마크(기본 vs 향상) 재해석 | [RI-006](../improvement-history.md#ri-006--과거-벤치마크-수치의-비교-오류) | 2026-05-04 (재검토 2026-10-17) | 해당 없음(정정) | [문서](RI-006-E1-legacy-benchmark.md) |
 | RI-007-E1 | GT v0 → GT v1 판정 비교 | [RI-007](../improvement-history.md#ri-007--ground-truth-신뢰성) | 2026-10-16 ~ 2026-10-17 | 해당 없음(평가 데이터) | [문서](RI-007-E1-gt-v0-v1-comparison.md) |
 | RI-011-E1 | GT v2 30문항 Vector-only vs Hybrid 잠정 Baseline | [RI-011](../improvement-history.md#ri-011--평가셋-30문항-확장과-baseline-측정) | 2026-11-02 | 해당 없음(평가) | [문서](RI-011-E1-gt-v2-30q-provisional-baseline.md) |
+| RI-003-E1 | 검색 후보·RRF 진단 기능과 q009·q029 원인 분석 | [RI-003](../improvement-history.md#ri-003--rrf-후보-컷오프와-키워드-미매칭-청크의-불이익) | 2026-11-02 | 해당 없음(평가용 진단 옵션 추가, 미커밋·서비스 동작 불변) | [문서](RI-003-E1-search-diagnostics-q009-q029.md) |
+| RI-003-E2 | 30문항 진단 데이터 확보와 오프라인 RRF 재현 검증 | [RI-003](../improvement-history.md#ri-003--rrf-후보-컷오프와-키워드-미매칭-청크의-불이익) | 2026-11-02 | 해당 없음(재현 검증, 오프라인 도구 미커밋) | [문서](RI-003-E2-offline-rrf-reproduction-30q.md) |
+| RI-003-E3 | RRF 가중치 오프라인 비교 (4설정) | [RI-003](../improvement-history.md#ri-003--rrf-후보-컷오프와-키워드-미매칭-청크의-불이익) | 2026-11-02 | 미적용 | [문서](RI-003-E3-rrf-weights-offline.md) |
+| RI-003-E4 | RRF k값 오프라인 비교 (k=10, 20, 40, 60, 80) | [RI-003](../improvement-history.md#ri-003--rrf-후보-컷오프와-키워드-미매칭-청크의-불이익) | 2026-11-02 | 미적용 | [문서](RI-003-E4-rrf-k-offline.md) |
 
-> RI-003, RI-005, RI-008, RI-009, RI-010은 **실험을 수행하지 않았으므로** 실험 문서가 없다(RI-003·005·008에는 RI-011-E1의 관찰이 기록되어 있으나 해당 개선 실험은 아니다). RI-011의 30문항 확장 자체는 개선 실험이 아니라 평가 인프라 작업이며 [../improvement-history.md](../improvement-history.md)에서 관리한다. 그 위에서 수행한 잠정 Baseline 측정만 RI-011-E1로 기록했다.
+> RI-005, RI-008, RI-009, RI-010은 **실험을 수행하지 않았으므로** 실험 문서가 없다(RI-005·008에는 RI-011-E1의 관찰이 기록되어 있으나 해당 개선 실험은 아니다). RI-003은 2026-11-02에 진단·재현 검증·가중치·k 오프라인 실험(E1~E4)을 수행했고 **후보 깊이는 아직 실험하지 않았다.**
+>
+> 상세 질문별 지표: [../results/README.md](../results/README.md) (CSV). GT v2 구축·기준: [../gt-v2-construction-and-criteria.md](../gt-v2-construction-and-criteria.md). RI-003-E2는 개선이 아닌 **재현 검증**이므로 성능 실험으로 읽지 않는다. RI-011의 30문항 확장 자체는 개선 실험이 아니라 평가 인프라 작업이며 [../improvement-history.md](../improvement-history.md)에서 관리한다. 그 위에서 수행한 잠정 Baseline 측정만 RI-011-E1로 기록했다.

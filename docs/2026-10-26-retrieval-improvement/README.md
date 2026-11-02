@@ -3,7 +3,7 @@
 이 폴더는 RAG 검색 성능 개선 작업의 **문제 발견 → 원인 분석 → 실험 → 검증 → 적용 → 후속 작업**을 한 곳에서 누적 관리한다.
 
 - `2026-10-26`은 이 관리 체계를 처음 만든 날짜다. 앞으로도 날짜별 상위 폴더를 새로 만들지 않고 이 폴더에서 누적한다. 개별 실험 날짜는 각 실험 문서 안에 적는다.
-- 최종 갱신: 2026-11-02 (작성 기준 HEAD `075f877`. 2026-10-26 최초 작성 시점 HEAD는 `c6e5d82`). 2026-10-27 이후의 평가 자료(GT v2, 쿼리 생성, 30문항 Baseline)는 대부분 Git 밖 **[로컬 전용]** 이다
+- 최종 갱신: 2026-11-03 (작성 기준 HEAD `3fa780a`. 2026-10-26 최초 작성 시점 HEAD는 `c6e5d82`, 2026-11-02 Baseline 작성 시점은 `075f877`). 2026-10-27 이후의 평가 자료(GT v2, 쿼리 생성, 30문항 Baseline, 진단·RRF 오프라인 실험 원본)는 대부분 Git 밖 **[로컬 전용]** 이다. 2026-11-03에 질문별 지표 CSV와 RRF 오프라인 실험 문서를 이 폴더에 추가했다(코드는 일부 **미커밋**)
 - 이 문서는 **현재 상태 요약**이다. 문제별 이력은 [improvement-history.md](improvement-history.md), 실험 상세는 [experiments/](experiments/README.md)에 있다.
 
 ## 읽는 법: 근거 표기
@@ -82,6 +82,8 @@
 | 방법 | 결과 요약 | 문서 |
 |---|---|---|
 | 키워드 쿼리 접두 일치(`word:*`) 오프라인 실험 | 5문항 평균은 올랐으나 동기였던 q004의 문제는 해결되지 않음. 5문항·모델 판정 GT 기반이라 일반화 불가 | [RI-001-E2](experiments/RI-001-E2-prefix-matching-offline.md) |
+| RRF 가중치 오프라인 비교 (Vector/Keyword 1.0/1.0, 1.5/1.0, 2.0/1.0, 1.0/1.5; 2026-11-02) | 최대 평균 변화 nDCG@10 +0.008(A). 질문별 개선·악화 균형, q029 미회복, 교집합 우선 불변. **적용 근거 부족** | [RI-003-E3](experiments/RI-003-E3-rrf-weights-offline.md) |
+| RRF k값 오프라인 비교 (k=10, 20, 40, 60, 80; 2026-11-02) | k=10에서 교집합 우선이 완화되고 q029 일부 회복, 그러나 평균은 하락(nDCG@10 −0.004). k=40 변화는 노이즈 수준. **적용 근거 없음** | [RI-003-E4](experiments/RI-003-E4-rrf-k-offline.md) |
 
 ### 3-4. 부분 해결 / 추가 검증 필요 / 미해결
 
@@ -89,7 +91,7 @@
 |---|---|---|
 | [RI-001](improvement-history.md#ri-001--키워드-검색의-한국어-처리-한계) | 키워드 검색의 한국어 처리 한계 | 실험만 진행 · 추가 검증 필요 |
 | [RI-002](improvement-history.md#ri-002--hybrid가-vector-only보다-낮은-평가-점수) | Hybrid가 Vector-only보다 낮은 평가 점수 | 미해결 · 추가 검증 필요 |
-| [RI-003](improvement-history.md#ri-003--rrf-후보-컷오프와-키워드-미매칭-청크의-불이익) | RRF 후보 컷오프와 키워드 미매칭 청크의 불이익 | 미해결 (미실험) |
+| [RI-003](improvement-history.md#ri-003--rrf-후보-컷오프와-키워드-미매칭-청크의-불이익) | RRF 후보 컷오프와 키워드 미매칭 청크의 불이익 | 미해결 · 가중치·k 오프라인 실험 완료(적용 근거 없음) · 후보 깊이 미실험 |
 | [RI-004](improvement-history.md#ri-004--rrf키워드-동점-정렬의-비결정성) | RRF·키워드 동점 정렬의 비결정성 | **해결** |
 | [RI-005](improvement-history.md#ri-005--pdf-추출-결과의-무공백-문서) | PDF 추출 결과의 무공백 문서 | 미해결 · 추가 검증 필요 |
 | [RI-006](improvement-history.md#ri-006--과거-벤치마크-수치의-비교-오류) | 과거 벤치마크 수치의 비교 오류 | **해결**(정정) |
@@ -104,6 +106,8 @@
 | 작업 | 결과 요약 | 문서 |
 |---|---|---|
 | 30문항 GT v2 Vector-only vs Hybrid 잠정 Baseline (2026-11-02) | 평균 차이 작음, 모든 지표의 탐색적 95% 구간이 0을 포함. Hybrid 우월성 미확인. 코드 변경 없음 | [RI-011-E1](experiments/RI-011-E1-gt-v2-30q-provisional-baseline.md) |
+| 검색 후보·RRF 진단과 q009·q029 분석 (2026-11-02) | 교집합 우선(양쪽 후보에 있는 청크가 먼저)이 수식의 결과임을 확인. 평가용 진단 옵션 추가(미커밋, 서비스 동작 불변) | [RI-003-E1](experiments/RI-003-E1-search-diagnostics-q009-q029.md) |
+| 30문항 오프라인 RRF 재현 검증 (2026-11-02) | 저장된 후보로 현행 Hybrid Top-10·지표를 **30/30 재현**. 재현 검증이며 성능 개선이 아님 | [RI-003-E2](experiments/RI-003-E2-offline-rrf-reproduction-30q.md) |
 
 ## 4. 기존 5문항 평가 결과 (요약)
 
@@ -137,6 +141,22 @@ macro 평균, 5문항, 같은 저장 순위를 두 정답 기준으로 채점. �
 - Vector-only는 질문 원문이 아닌 HyDE 임베딩을 쓰고, Rewrite·HyDE 생성 모델(`gpt-5.6-terra`)은 서비스 기본 모델(Gemini 2.5 Flash)과 다르다. 유형당 5문항이라 유형별 결과를 일반화하지 않는다.
 - 출처: [로컬 전용] `<rag_eval_results>\2026-11-02-baseline-gtv2-provisional\`의 `retrieval_eval_result.json`(해시 앞 16자 `4c53b7653e47de49`), 보고서 3종.
 
+## 4-3. GT v2 이후 실험 흐름과 현재 유지 설정 (2026-11-02, 모두 잠정)
+
+> 아래는 모두 **GT v2 잠정 스냅샷과 같은 30문항**으로 한 비교다. 같은 문항으로 여러 설정을 비교했으므로 과적합 가능성이 있고, 작은 지표 변화는 일반화된 성능 향상을 뜻하지 않는다. GT 구축 과정과 한계는 [gt-v2-construction-and-criteria.md](gt-v2-construction-and-criteria.md).
+
+| 순서 | 작업 | 성격 | 핵심 결과 | 문서 |
+|---|---|---|---|---|
+| 1 | 30문항 Vector-only vs Hybrid Baseline | 측정 | Hybrid 우월성 미확인, 질문별 13/6/11 | [RI-011-E1](experiments/RI-011-E1-gt-v2-30q-provisional-baseline.md) |
+| 2 | 검색 후보·RRF 진단, q009·q029 분석 | 진단(코드: 평가용 옵션 추가, 미커밋) | 양쪽 후보에 있는 청크가 먼저 오는 **교집합 우선**이 `깊이 < k+2`의 수식 결과임. q009 개선·q029 악화의 순위 수준 원인 | [RI-003-E1](experiments/RI-003-E1-search-diagnostics-q009-q029.md) |
+| 3 | 30문항 오프라인 RRF 재현 | **재현 검증**(개선 아님) | 현행 Hybrid Top-10·지표 30/30 재현 | [RI-003-E2](experiments/RI-003-E2-offline-rrf-reproduction-30q.md) |
+| 4 | RRF 가중치 비교 (4설정) | 오프라인 실험 | 최대 nDCG@10 +0.008(A), 개선·악화 균형, q029 미회복, 교집합 비율 불변 | [RI-003-E3](experiments/RI-003-E3-rrf-weights-offline.md) |
+| 5 | RRF k 비교 (5값) | 오프라인 실험 | k=10에서 교집합 우선 완화·q029 일부 회복, 그러나 평균 하락. k=40은 노이즈 수준 | [RI-003-E4](experiments/RI-003-E4-rrf-k-offline.md) |
+
+**현재 유지하는 서비스 설정** (변경하지 않았다): RRF `k=60`, Vector 가중치 1.0, Keyword 가중치 1.0, 후보 깊이 `top_k×3`(평가 30). 가중치·k 실험에서 서비스 적용을 정당화할 만한 개선 근거를 얻지 못했고, 평균 변화가 질문별 변화보다 훨씬 작으며 GT가 잠정이기 때문이다.
+
+수행하지 않은 후속 후보: **후보 깊이 실험**(줄이는 변형은 저장된 후보로 가능, 늘리는 변형은 재진단 필요), **Keyword 검색 품질 분석**(OR 결합·확장어·무공백 문서), Rewrite·HyDE 기여 분리. 질문별 지표 전체는 [results/](results/README.md)의 CSV에 있다.
+
 ## 5. 현재 진행 중인 작업
 
 | 작업 | 상태 |
@@ -150,7 +170,9 @@ macro 평균, 5문항, 같은 저장 순위를 두 정답 기준으로 채점. �
 | 30문항 Vector-only·Hybrid 잠정 Baseline | **측정 완료(잠정)** — [RI-011-E1](experiments/RI-011-E1-gt-v2-30q-provisional-baseline.md) |
 | 경계 78쌍 확정 / 0점 5,390건 누락 검증 / 사람 검증 / Pooling | **미수행** |
 | q023 승인 변경 반영, q005~q009 판정본 병합 규칙 | **미반영·미확정** |
-| 후속 검색 개선(평가 로그 보강, RRF 오프라인 비교 등) | **미구현** — 아래 6절 |
+| 평가 로그 보강(후보·RRF 진단 옵션) | **구현·검증 완료, 미커밋** — [RI-003-E1](experiments/RI-003-E1-search-diagnostics-q009-q029.md). 30문항 진단 데이터 확보, 오프라인 재현 30/30 ([RI-003-E2](experiments/RI-003-E2-offline-rrf-reproduction-30q.md)) |
+| RRF 가중치·k 오프라인 비교 | **완료, 서비스 미적용**(적용 근거 없음) — [RI-003-E3](experiments/RI-003-E3-rrf-weights-offline.md), [RI-003-E4](experiments/RI-003-E4-rrf-k-offline.md) |
+| 후속 검색 개선(후보 깊이, 키워드 품질, Rewrite·HyDE 분리 등) | **미구현** — 아래 6절 |
 | Gemini 429 원인 | 끝내 **확인되지 않음**(오류 원문이 300자로 잘려 분당/일일 한도 구분 불가) |
 
 자세한 내용은 [RI-011](improvement-history.md#ri-011--평가셋-30문항-확장과-baseline-측정).
@@ -159,7 +181,7 @@ macro 평균, 5문항, 같은 저장 순위를 두 정답 기준으로 채점. �
 
 30문항 잠정 Baseline([RI-011-E1](experiments/RI-011-E1-gt-v2-30q-provisional-baseline.md))의 측정 결과에 근거한 **후보**다(로컬 전용 `GT_V2_IMPROVEMENT_CANDIDATES.md`의 근거와 우선순위). **모두 미구현이며 효과는 미검증이다.**
 
-1. **(우선순위 1) 평가 로그 보강 → RRF 오프라인 비교** ([RI-002](improvement-history.md#ri-002--hybrid가-vector-only보다-낮은-평가-점수), [RI-003](improvement-history.md#ri-003--rrf-후보-컷오프와-키워드-미매칭-청크의-불이익)): 평가 결과에 벡터 상위 30과 키워드 분기 상태를 저장하고, RRF 후보 깊이·가중치·결합 방식을 저장된 순위로 오프라인 비교한다. 먼저 현행 설정이 실제 Hybrid 결과를 재현하는지 확인한다.
+1. **(우선순위 1) 평가 로그 보강 → RRF 오프라인 비교** — *진행 상황(2026-11-02): 평가 로그 보강과 가중치·k 비교는 완료([RI-003-E1~E4](experiments/README.md)), 후보 깊이 비교는 미수행.* ([RI-002](improvement-history.md#ri-002--hybrid가-vector-only보다-낮은-평가-점수), [RI-003](improvement-history.md#ri-003--rrf-후보-컷오프와-키워드-미매칭-청크의-불이익)): 평가 결과에 벡터 상위 30과 키워드 분기 상태를 저장하고, RRF 후보 깊이·가중치·결합 방식을 저장된 순위로 오프라인 비교한다. 먼저 현행 설정이 실제 Hybrid 결과를 재현하는지 확인한다.
 2. **(우선순위 2) 키워드 검색 품질과 무공백 문서** ([RI-001](improvement-history.md#ri-001--키워드-검색의-한국어-처리-한계), [RI-005](improvement-history.md#ri-005--pdf-추출-결과의-무공백-문서)): OR 결합·일반 확장어·한국어 표면형 변형을 읽기 전용 오프라인으로 비교하고, q015·q024·q029의 저하 원인을 먼저 가설 검증한다.
 3. **(우선순위 3) Rewrite·HyDE 기여 분리** ([RI-008](improvement-history.md#ri-008--rewritehyde-효과-미분리와-생성-재현성)): 질문 원문 임베딩 vs HyDE, Rewrite 유무. 필요할 경우에 한해 저성능 질문(q009, q023, q024, q025)의 GT 밖 검색 결과를 제한적으로 검토한다.
 4. **평가 신뢰성** ([RI-007](improvement-history.md#ri-007--ground-truth-신뢰성)): 경계 78쌍 확정, 사람 검증 표본, q023 변경 반영 방식은 **사용자 결정 사항**이다. 이번 개선 후보에 포함하지 않았다.
@@ -171,6 +193,9 @@ macro 평균, 5문항, 같은 저장 순위를 두 정답 기준으로 채점. �
 
 - [improvement-history.md](improvement-history.md) — 문제 발견·해결 이력 (RI-001 ~ RI-011)
 - [experiments/RI-011-E1-gt-v2-30q-provisional-baseline.md](experiments/RI-011-E1-gt-v2-30q-provisional-baseline.md) — 30문항 GT v2 잠정 Baseline
+- [gt-v2-construction-and-criteria.md](gt-v2-construction-and-criteria.md) — GT v2 구축 과정·판정 기준·분포·한계 (잠정)
+- [experiments/RI-003-E1-search-diagnostics-q009-q029.md](experiments/RI-003-E1-search-diagnostics-q009-q029.md) · [E2 재현 검증](experiments/RI-003-E2-offline-rrf-reproduction-30q.md) · [E3 가중치](experiments/RI-003-E3-rrf-weights-offline.md) · [E4 k값](experiments/RI-003-E4-rrf-k-offline.md)
+- [results/README.md](results/README.md) — 30문항 질문별 지표 CSV/JSON (Baseline, 가중치, k)와 원본 대조 검증
 - [experiments/README.md](experiments/README.md) — 실험 문서 작성 규칙과 목록
 - 평가 프로토콜·스키마: [backend/eval/README.md](../../backend/eval/README.md)
 - 프로젝트 작업 안내: [CLAUDE.md](../../CLAUDE.md)

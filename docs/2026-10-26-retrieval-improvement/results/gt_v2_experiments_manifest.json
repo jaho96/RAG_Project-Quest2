@@ -1,0 +1,349 @@
+{
+  "purpose": "Machine-readable index for the per-question GT v2 30-question evaluation CSVs (sources, hashes, verification results).",
+  "ground_truth_status": "PROVISIONAL (model-judged; borderline pairs unresolved; q023 approved change not applied)",
+  "sources_outside_repo": [
+    {
+      "folder": "<rag_eval_results>/2026-11-02-baseline-gtv2-provisional",
+      "file": "retrieval_eval_result.json",
+      "sha256": "4c53b7653e47de4969f6d43bdce4cb3ae0beb34bb843a0bdfb713abf37cf10cf"
+    },
+    {
+      "folder": "<rag_eval_results>/2026-11-02-baseline-gtv2-provisional",
+      "file": "questions_v2_eval.json",
+      "sha256": "16a552ba5c213ded189d2ecba2a573f92bd3dc70f8021f04b3c62eb3ee8200c9"
+    },
+    {
+      "folder": "<rag_eval_results>/2026-11-02-baseline-gtv2-provisional",
+      "file": "gt_v2_snapshot.json",
+      "sha256": "f83de90c86bceec68be1d0599cd3c4c3ed88ee92457b86addd2884a7c75f6e85"
+    },
+    {
+      "folder": "<rag_eval_results>/2026-11-02-baseline-gtv2-provisional",
+      "file": "snapshot_manifest.json",
+      "sha256": "45ce519cc0f93da11d744784fe7180584405fa6188d3ec9063e1261bfc2c8311"
+    },
+    {
+      "folder": "<rag_eval_results>/2026-11-02-baseline-gtv2-provisional",
+      "file": "retrieval_diagnostics.json",
+      "sha256": "6aca412d761f93bbf7f2bb9d20d1533a928ba975add388792eab4d8732f933e6"
+    },
+    {
+      "folder": "<rag_eval_results>/2026-11-02-diag-q009-q029",
+      "file": "retrieval_diagnostics_v2.json",
+      "sha256": "cac954bf463ecedc8f97344b1d0e01c2bb8c94570d061b3c225af6686285963f"
+    },
+    {
+      "folder": "<rag_eval_results>/2026-11-02-diag-q009-q029",
+      "file": "retrieval_eval_result.json",
+      "sha256": "c722ecce272ab601b3d70eddd5dfac22d3c4ea0dfbb2d3efe9a24b47719ccda9"
+    },
+    {
+      "folder": "<rag_eval_results>/2026-11-02-diag-28q-rrf-repro",
+      "file": "retrieval_diagnostics_28q.json",
+      "sha256": "debe0f89a68f34fbc712a387996e5d451dbd1451780b849e01cbed89a6e879be"
+    },
+    {
+      "folder": "<rag_eval_results>/2026-11-02-diag-28q-rrf-repro",
+      "file": "retrieval_eval_result_28q.json",
+      "sha256": "38e020cd53f945ec8587b55af58e6b416e48bb562d73e2690809fa846756e047"
+    },
+    {
+      "folder": "<rag_eval_results>/2026-11-02-diag-28q-rrf-repro",
+      "file": "chunk_sort_keys.json",
+      "sha256": "9f31fa1db22c1186b0a849542fb25c16c35d5563f4ce3f64c9f61c95944cdd34"
+    },
+    {
+      "folder": "<rag_eval_results>/2026-11-02-diag-28q-rrf-repro",
+      "file": "rrf_offline_verify_30q.json",
+      "sha256": "c57c699df27506e0c0d3bc4e73411b74b781cf06c93e25ea2c2c9dcf9eab50cf"
+    },
+    {
+      "folder": "<rag_eval_results>/2026-11-02-rrf-weights-offline",
+      "file": "settings_metrics.json",
+      "sha256": "826472de2b55836b911c6e2b18842f47076b2b685806f6c15a42dee5af142899"
+    },
+    {
+      "folder": "<rag_eval_results>/2026-11-02-rrf-weights-offline",
+      "file": "per_question_comparison.json",
+      "sha256": "e5e2bb95af3366db73dfd7485f91d937576bb633f85e0c9434eb2b215875cf0d"
+    },
+    {
+      "folder": "<rag_eval_results>/2026-11-02-rrf-weights-offline",
+      "file": "q009_q029_detail.json",
+      "sha256": "e55c02ce2d1eb498297953549bdd38a9837af4ccc5e853a5c700e2ade2f0a951"
+    },
+    {
+      "folder": "<rag_eval_results>/2026-11-02-rrf-k-offline",
+      "file": "k_metrics.json",
+      "sha256": "179f726089b7c7e01f14920a524317766c2608033d1edc01614beb23092d8574"
+    },
+    {
+      "folder": "<rag_eval_results>/2026-11-02-rrf-k-offline",
+      "file": "per_question_comparison.json",
+      "sha256": "4d6b3c44eed1d4aa912812b81bb916ebf1c16960d16bc4afef335084741edc7d"
+    },
+    {
+      "folder": "<rag_eval_results>/2026-11-02-rrf-k-offline",
+      "file": "q009_q029_detail.json",
+      "sha256": "dcbe15331a02bfc408e159aeeee1e6a477f37238521c4023f07b6944397e69de"
+    }
+  ],
+  "csv_files": {
+    "gt_v2_30q_per_question_metrics.csv": "534e8079a56a35987742fa881a064e4d85550e02d7608684e215b85747b3f213",
+    "gt_v2_30q_macro_summary.csv": "705d4ab067bfba0758d59136eaa5285c6633fc62c3b8079c1d1166b9c4e7ec3d",
+    "gt_v2_q009_q029_gt_chunk_ranks.csv": "8fb970d5a1d8529553294822cbe2369d943e89608e9d465585f6f2893d914ed7"
+  },
+  "verification": {
+    "all_ok": true,
+    "checks": [
+      {
+        "name": "30 questions q001..q030",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "independent recompute == stored per-question metrics (all settings)",
+        "ok": true,
+        "detail": "max abs diff 0.000e+00 over 9 settings x 30 q x 5 metrics"
+      },
+      {
+        "name": "row count 60+120+150=330",
+        "ok": true,
+        "detail": "330"
+      },
+      {
+        "name": "baseline hybrid == weights Baseline == k60 (per question, exact)",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "macro baseline vector == stored JSON",
+        "ok": true,
+        "detail": "max abs diff 0.000e+00"
+      },
+      {
+        "name": "macro baseline hybrid == stored JSON",
+        "ok": true,
+        "detail": "max abs diff 0.000e+00"
+      },
+      {
+        "name": "macro weights baseline_v1.0_k1.0 == stored JSON",
+        "ok": true,
+        "detail": "max abs diff 0.000e+00"
+      },
+      {
+        "name": "macro weights A_v1.5_k1.0 == stored JSON",
+        "ok": true,
+        "detail": "max abs diff 0.000e+00"
+      },
+      {
+        "name": "macro weights B_v2.0_k1.0 == stored JSON",
+        "ok": true,
+        "detail": "max abs diff 0.000e+00"
+      },
+      {
+        "name": "macro weights C_v1.0_k1.5 == stored JSON",
+        "ok": true,
+        "detail": "max abs diff 0.000e+00"
+      },
+      {
+        "name": "macro k=10 == stored JSON",
+        "ok": true,
+        "detail": "max abs diff 0.000e+00"
+      },
+      {
+        "name": "macro k=20 == stored JSON",
+        "ok": true,
+        "detail": "max abs diff 0.000e+00"
+      },
+      {
+        "name": "macro k=40 == stored JSON",
+        "ok": true,
+        "detail": "max abs diff 0.000e+00"
+      },
+      {
+        "name": "macro k=60 == stored JSON",
+        "ok": true,
+        "detail": "max abs diff 0.000e+00"
+      },
+      {
+        "name": "macro k=80 == stored JSON",
+        "ok": true,
+        "detail": "max abs diff 0.000e+00"
+      },
+      {
+        "name": "weights A_v1.5_k1.0 improved/same/worse == stored",
+        "ok": true,
+        "detail": "(10, 12, 8)"
+      },
+      {
+        "name": "weights B_v2.0_k1.0 improved/same/worse == stored",
+        "ok": true,
+        "detail": "(11, 10, 9)"
+      },
+      {
+        "name": "weights C_v1.0_k1.5 improved/same/worse == stored",
+        "ok": true,
+        "detail": "(8, 16, 6)"
+      },
+      {
+        "name": "k=10 improved/same/worse == stored",
+        "ok": true,
+        "detail": "(6, 20, 4)"
+      },
+      {
+        "name": "k=20 improved/same/worse == stored",
+        "ok": true,
+        "detail": "(3, 26, 1)"
+      },
+      {
+        "name": "k=40 improved/same/worse == stored",
+        "ok": true,
+        "detail": "(3, 27, 0)"
+      },
+      {
+        "name": "k=80 improved/same/worse == stored",
+        "ok": true,
+        "detail": "(1, 26, 3)"
+      },
+      {
+        "name": "baseline hybrid-vs-vector nDCG@10 improved/same/worse == 13/6/11",
+        "ok": true,
+        "detail": "(13, 6, 11)"
+      },
+      {
+        "name": "RI-011-E1 table count recall_at_5",
+        "ok": true,
+        "detail": "(5, 22, 3)"
+      },
+      {
+        "name": "RI-011-E1 table count recall_at_10",
+        "ok": true,
+        "detail": "(5, 19, 6)"
+      },
+      {
+        "name": "RI-011-E1 table count mrr_at_10",
+        "ok": true,
+        "detail": "(7, 17, 6)"
+      },
+      {
+        "name": "RI-011-E1 table count ndcg_at_5",
+        "ok": true,
+        "detail": "(13, 10, 7)"
+      },
+      {
+        "name": "RI-011-E1 table count ndcg_at_10",
+        "ok": true,
+        "detail": "(13, 6, 11)"
+      },
+      {
+        "name": "baseline macro rounds to documented 3-decimals",
+        "ok": true,
+        "detail": "[0.655, 0.764, 0.756, 0.669, 0.71] / [0.686, 0.752, 0.767, 0.704, 0.716]"
+      },
+      {
+        "name": "GT snapshot positives 96/124 (220), 30 questions",
+        "ok": true,
+        "detail": "{2: 124, 1: 96}"
+      },
+      {
+        "name": "raw judgment files: 5610 records, 0/1/2 = 5390/96/124, hashes match manifest",
+        "ok": true,
+        "detail": "{0: 5390, 1: 96, 2: 124} hash_mismatch=0"
+      },
+      {
+        "name": "q009/q029 GT chunk ranks recomputed == stored (no mismatch above)",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "recompute_max_abs_diff_by_setting": {
+      "rrf_weights/baseline_v1.0_k1.0": 0.0,
+      "rrf_weights/A_v1.5_k1.0": 0.0,
+      "rrf_weights/B_v2.0_k1.0": 0.0,
+      "rrf_weights/C_v1.0_k1.5": 0.0,
+      "rrf_k/k10": 0.0,
+      "rrf_k/k20": 0.0,
+      "rrf_k/k40": 0.0,
+      "rrf_k/k60": 0.0,
+      "rrf_k/k80": 0.0
+    },
+    "bootstrap_ci_check": {
+      "documented_ci": {
+        "recall_at_5": [
+          -0.052,
+          0.128
+        ],
+        "recall_at_10": [
+          -0.109,
+          0.098
+        ],
+        "mrr_at_10": [
+          -0.12,
+          0.136
+        ],
+        "ndcg_at_5": [
+          -0.041,
+          0.116
+        ],
+        "ndcg_at_10": [
+          -0.069,
+          0.079
+        ]
+      },
+      "numpy_default_rng_resample": {
+        "recall_at_5": [
+          -0.051,
+          0.125
+        ],
+        "recall_at_10": [
+          -0.105,
+          0.095
+        ],
+        "mrr_at_10": [
+          -0.12,
+          0.136
+        ],
+        "ndcg_at_5": [
+          -0.041,
+          0.115
+        ],
+        "ndcg_at_10": [
+          -0.068,
+          0.08
+        ]
+      },
+      "reproduced_exactly": false,
+      "random_Random_resample": {
+        "recall_at_5": [
+          -0.052,
+          0.128
+        ],
+        "recall_at_10": [
+          -0.109,
+          0.093
+        ],
+        "mrr_at_10": [
+          -0.122,
+          0.136
+        ],
+        "ndcg_at_5": [
+          -0.041,
+          0.114
+        ],
+        "ndcg_at_10": [
+          -0.07,
+          0.077
+        ]
+      },
+      "all_resampled_intervals_contain_zero": true,
+      "note": "The documented 95% intervals come from the original baseline report; the original resampling code/RNG was not found. Independent paired resamples with the stated seed give similar but not identical intervals (differences up to about 0.005); every interval still contains 0. Treat the documented intervals as exploratory and not exactly reproduced."
+    }
+  },
+  "fixed_conditions": {
+    "top_k": 10,
+    "candidate_depth": 30,
+    "rrf_k_baseline": 60,
+    "tie_break": "(-score, filename, chunk_index, chunk_id)"
+  }
+}

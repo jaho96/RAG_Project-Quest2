@@ -78,7 +78,7 @@ RI-002-E1 — 같은 입력으로 Vector-only와 Hybrid(Vector + Keyword + RRF)�
 - 해당 없음(평가 실험). 검색 코드·평가 코드·GT 변경 없음.
 
 ## 14. 남은 문제 및 후속 작업
-- 30문항 Baseline 평가([RI-011](../improvement-history.md#ri-011--평가셋-확장과-쿼리-생성-중단)) — **아직 실행되지 않음, 결과 없음**
+- 30문항 Baseline 평가([RI-011](../improvement-history.md#ri-011--평가셋-30문항-확장과-baseline-측정)) — **아직 실행되지 않음, 결과 없음**
 - 서비스 설정(`top_k=7`)에서의 평가 ([RI-010](../improvement-history.md#ri-010--평가-조건과-서비스-조건의-차이))
 
 ## 15. 근거 자료 위치

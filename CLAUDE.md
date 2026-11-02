@@ -19,7 +19,7 @@ Claude Code가 이 프로젝트를 이해하고 안전하게 작업하기 위한
 | 대화 히스토리 요약·토큰 제한 | `backend/services/history_manager.py` |
 | 스키마(`content_tsv` 생성 열 + GIN) | `backend/services/db.py` |
 | LLM 어댑터 | `backend/services/llm/` |
-| 검색 평가 | `backend/retrieval_eval.py`, `retrieval_compare.py`, `eval/` |
+| 검색 평가 | `backend/retrieval_eval.py`, `retrieval_compare.py`, `eval/` (오프라인 RRF 도구 `rrf_offline.py` 등은 RI-003-E2~E4 참조, 미커밋일 수 있음) |
 | 프론트 | `frontend/src/` (모델 목록은 `types/index.ts`) |
 
 검색 동작 요약 (코드 기준, 자세한 건 `vector_store.py`)
@@ -126,6 +126,7 @@ q004 원인과 접두 일치 오프라인 실험 (서비스에는 적용 안 함
 - **GT v2는 잠정 평가 데이터다**: 전체 5,610건 판정은 모델이 했고 양성 220건만 추가 의미 검토를 했다. 경계 78쌍 미확정, 0점 5,390건의 정답 누락 검증·사람 검증·Pooling 미수행, q023 승인 변경 미반영, q005~q009 `first_pass`/재판정본 병합 규칙 미정. **GT v0/v1의 5문항 결과와 직접 비교하지 않는다.** Vector-only는 질문 원문이 아닌 HyDE 임베딩을 쓰고, 쿼리 생성 모델은 서비스 기본(Gemini)과 다르다.
 - 원본 결과(`retrieval_eval_result.json`, 보고서 3종, 스냅샷)는 **저장소에 없고** `<rag_eval_results>\2026-11-02-baseline-gtv2-provisional\` 아래에만 있다. GT v2 구축·검토 자료는 `...\2026-10-27-gt-v2\`에 있다. 저장소의 공개 자료처럼 인용하지 말 것.
 - 후속 개선 후보(**모두 미구현·미검증**): ① 평가 로그 보강(벡터 상위 30·키워드 분기 상태 저장) → RRF 후보 깊이·가중치 오프라인 비교, ② 키워드 검색 품질과 무공백 문서(q015·q024·q029) 원인 확인, ③ Rewrite·HyDE 기여 분리. 계획을 보여 주고 확인받은 뒤 진행한다.
+- **2026-11-02~03 진행(상세는 `docs/2026-10-26-retrieval-improvement/experiments/RI-003-E1~E4`, 질문별 지표는 `docs/.../results/`)**: ①의 평가 로그 보강(`retrieval_eval.py --diagnostics-output`, `search(..., diagnostics=dict)`)과 30문항 오프라인 RRF 재현(Top-10 30/30), 가중치 4설정·k 5값 오프라인 비교를 마쳤다. **서비스 설정은 바뀌지 않았다**: RRF `k=60`, Vector/Keyword 가중치 1.0/1.0, 후보 깊이 `top_k×3`. 가중치·k에서 적용할 만한 개선 근거가 없었다(최대 nDCG@10 +0.008, 개선·악화 균형, GT 잠정). 교집합 우선(양쪽 후보에 있는 청크가 먼저)은 `후보 깊이 < k+2`의 수식 결과로 확인했다. **후보 깊이 비교와 ②·③은 미수행.** 오프라인 도구(`rrf_offline.py`, `rrf_weight_experiment.py`, `rrf_k_experiment.py`, `retrieval_diagnostics.py`)와 진단 옵션 변경은 작성 시점에 **미커밋**이다.
 
 ## 8. 사용자와의 작업 방식 (지금까지 합의된 것)
 - 한국어로 소통. 큰 변경은 **먼저 분석·계획을 보여주고 확인받은 뒤** 구현. "결과를 먼저 보여달라"는 요청이 많다.
@@ -148,7 +149,7 @@ q004 원인과 접두 일치 오프라인 실험 (서비스에는 적용 안 함
 ## 10. 다음에 할 만한 일 (미정, 사용자 결정 필요)
 - 발표 자료(PPT)의 Retrieval 평가 결과표 정리 (사용자 진행).
 - 평가셋 확대(질문 수·카테고리 다양화)는 30문항 질문 설계와 GT v2 잠정 구축까지 진행됨. 남은 일은 GT v1·v2의 사람 검증, 경계 78쌍 확정, q023 승인 변경의 반영 방식, q005~q009 판정본 병합 규칙(모두 사용자 결정). Ground Truth를 추가·수정할 때 `eval/README.md`와 GT v2 지침을 따를 것.
-- 30문항 Baseline 이후 개선 후보: 평가 로그 보강 → RRF 오프라인 비교(우선순위 1), 키워드 품질·무공백 문서(2), Rewrite·HyDE 분리(3). 계획 확인 후 진행한다.
+- 30문항 Baseline 이후 개선 후보: 평가 로그 보강 → RRF 오프라인 비교(우선순위 1; 가중치·k는 완료, 후보 깊이 미수행), 키워드 품질·무공백 문서(2), Rewrite·HyDE 분리(3). 계획 확인 후 진행한다.
 - 키워드 검색 개선(한국어 처리·접두 일치 등)의 추가 검증, Reranker 검토, 응답 캐시 키 개선, 벡터 인덱스 — 모두 계획 확인 후.
 - `vite.config.ts` `usePolling` 추가, 원격 URL 갱신(`git remote set-url`, 사용자 확인 후), push.
 
