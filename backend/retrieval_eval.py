@@ -28,6 +28,12 @@ eval/questions.json 의 question / rewritten_query / hyde / relevant_chunks 를 
   python retrieval_eval.py
   python retrieval_eval.py --ids q001 q004
   python retrieval_eval.py --output eval/retrieval_eval_result.json
+
+진단 기록 (선택, 기본 비활성)
+  python retrieval_eval.py --questions <병합 파일> --diagnostics-output <새 경로>.json [--gt-snapshot <GT 스냅샷>]
+  → 질문마다 Vector·Keyword 후보(각 top_k×3 = 30개), 키워드 분기 상태, RRF 결합 과정을 별도 JSON 으로 저장한다.
+    검색 호출·후보 수·정렬·지표는 이 옵션 없이 실행할 때와 같다. 같은 경로가 있으면 거부한다(덮어쓰지 않음).
+    임베딩 호출 횟수도 같다(질문당 HyDE 1회). 자세한 구조는 retrieval_diagnostics.py.
 """
 
 import argparse
@@ -104,6 +110,44 @@ def run_question(q: dict) -> dict[str, list[str]]:
     }
 
 
+def run_question_with_diagnostics(q: dict):
+    """run_question 과 같은 검색(질문당 임베딩 1회, 같은 모드 순서, 같은 top_k)을 수행하고,
+    Hybrid 호출이 이미 가져온 후보·RRF 과정을 diagnostics 로 함께 받는다. 반환: (ranked, 진단 기록)"""
+    import retrieval_diagnostics as RD
+
+    kw, hyde = (q.get("rewritten_query") or "").strip(), (q.get("hyde") or "").strip()
+    if not kw or not hyde:
+        raise ValueError(f"[{q['id']}] rewritten_query/hyde 가 저장되어 있지 않습니다. 평가에서는 LLM을 호출하지 않으므로 중단합니다.")
+
+    embedding = embed_query(hyde)
+    ranked, diag = {}, {}
+    for mode in MODES:
+        extra = {"diagnostics": diag} if mode == "hybrid" else {}
+        ranked[mode] = [r["chunk_id"] for r in search(embedding, query_text=kw, top_k=MAX_K,
+                                                      mode=mode, include_chunk_id=True, **extra)]
+    record = RD.question_record(q["id"], rewritten_query=kw, hyde=hyde, diag=diag,
+                                hybrid_ids=ranked["hybrid"], vector_only_ids=ranked["vector"])
+    return ranked, record
+
+
+def write_diagnostics(path, records, run_status, args, failure=None):
+    import retrieval_diagnostics as RD
+
+    here = Path(__file__).parent
+    ok = [r for r in records if r.get("status") == "ok"]
+    params = {"modes": list(MODES), "top_k": MAX_K, "cutoffs": list(KS), "candidates_per_branch": MAX_K * 3,
+              "rrf_k": ok[0]["rrf"]["k"] if ok else None, "keyword_query_operator": "OR ( | )",
+              "embedding_input": "HyDE text (once per question, shared by both modes)"}
+    doc = RD.build_run_document(
+        records, run_status=run_status, questions_path=args.questions, gt_snapshot_path=args.gt_snapshot,
+        search_params=params, failure=failure,
+        extra_files={"retrieval_eval.py": here / "retrieval_eval.py",
+                     "services/vector_store.py": here / "services" / "vector_store.py"})
+    doc["validation"] = {r["id"]: RD.validate_record(r) for r in records}
+    RD.write_new_json(path, doc)
+    return doc
+
+
 # ── 출력 ────────────────────────────────────────────────────────────
 
 def short(chunk_id: str) -> str:
@@ -177,6 +221,9 @@ def main():
     parser.add_argument("--questions", type=Path, default=DEFAULT_QUESTIONS, help="질문/정답 JSON")
     parser.add_argument("--ids", nargs="*", help="이 id의 질문만 평가 (생략 시 전체)")
     parser.add_argument("--output", type=Path, help="상세 결과를 JSON으로 저장할 경로 (선택)")
+    parser.add_argument("--diagnostics-output", type=Path,
+                        help="Vector·Keyword 후보와 RRF 진단을 저장할 새 JSON 경로 (선택, 기본 비활성; 이미 있으면 거부)")
+    parser.add_argument("--gt-snapshot", type=Path, help="진단 기록에 해시를 남길 GT 스냅샷 파일 (선택)")
     args = parser.parse_args()
 
     questions = json.loads(args.questions.read_text(encoding="utf-8"))
@@ -190,11 +237,30 @@ def main():
     print("※ 이 결과는 '서비스를 top_k=5로 실행한 결과'가 아니라 'Top-10 ranking 을 K=5/K=10 cutoff 에서 평가한 결과'입니다.")
     print("※ 소규모 평가셋입니다. 결과를 통계적으로 일반화하지 마세요. Vector 점수(cosine)와 RRF 점수는 비교하지 않습니다.\n")
 
+    diag_records = None
+    if args.diagnostics_output:
+        if args.diagnostics_output.exists():
+            print(f"진단 기록 경로가 이미 있습니다. 덮어쓰지 않고 중단합니다: {args.diagnostics_output}")
+            return
+        diag_records = []
+
     results, per_q = [], {m: [] for m in MODES}
     for q in questions:
         qrels = {c["chunk_id"]: c["relevance"] for c in q["relevant_chunks"]}
         gt_meta = {c["chunk_id"]: c for c in q["relevant_chunks"]}
-        ranked = run_question(q)
+        if diag_records is None:
+            ranked = run_question(q)
+        else:
+            try:
+                ranked, record = run_question_with_diagnostics(q)
+            except Exception as e:
+                import retrieval_diagnostics as RD
+                diag_records.append(RD.failed_question_record(q["id"], e))
+                write_diagnostics(args.diagnostics_output, diag_records, "failed", args,
+                                  failure={"question": q["id"], "type": type(e).__name__, "message": RD.mask_message(e)})
+                print(f"진단 기록(실패 상태) 저장: {args.diagnostics_output}")
+                raise
+            diag_records.append(record)
         metrics = {m: compute_metrics(ranked[m], qrels) for m in MODES}
         for m in MODES:
             per_q[m].append(metrics[m])
@@ -203,6 +269,14 @@ def main():
 
     avg = {m: {k: sum(x[k] for x in per_q[m]) / len(per_q[m]) for k in per_q[m][0]} for m in MODES}
     print_macro(avg, len(questions))
+
+    if diag_records is not None:
+        doc = write_diagnostics(args.diagnostics_output, diag_records, "completed", args)
+        bad = {i: p for i, p in doc["validation"].items() if p}
+        kw_status = {}
+        for r in diag_records:
+            kw_status[r["keyword"]["status"]] = kw_status.get(r["keyword"]["status"], 0) + 1
+        print(f"진단 기록 저장: {args.diagnostics_output} | 키워드 분기 상태 {kw_status} | 검증 문제 {len(bad)}건 {bad or ''}")
 
     if args.output:
         args.output.write_text(

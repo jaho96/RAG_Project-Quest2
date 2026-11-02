@@ -84,8 +84,60 @@ def _format_result(row: dict, score: float, include_chunk_id: bool) -> dict:
     return item
 
 
+def _diag_record_candidates(diagnostics: dict, *, mode: str, top_k: int, fetch: int, query_text: str,
+                            words: str, keyword_error: Exception | None,
+                            vector_rows: dict, keyword_rows: dict) -> None:
+    """진단 전용: 검색이 이미 가져온 Vector·Keyword 후보와 키워드 분기 상태를 기록한다.
+    검색 결과·정렬에는 영향을 주지 않는다 (chunk_id 와 순위·점수만 저장하고 본문은 저장하지 않는다)."""
+    if mode != "hybrid":
+        kw_status = "not_run"
+    elif keyword_error is not None:
+        kw_status = "sql_error"
+    elif not words:
+        kw_status = "empty_query"
+    elif not keyword_rows:
+        kw_status = "empty_result"
+    else:
+        kw_status = "ok"
+    error = None
+    if keyword_error is not None:
+        msg = str(keyword_error).strip().splitlines()
+        error = {"type": type(keyword_error).__name__, "message": (msg[0] if msg else "")[:300]}
+    diagnostics.update({
+        "mode": mode, "top_k": top_k, "fetch": fetch,
+        "vector": {
+            "status": "ok",
+            "candidates": [{"rank": rank, "chunk_id": cid, "similarity": float(row["score"])}
+                           for cid, (row, rank) in sorted(vector_rows.items(), key=lambda kv: kv[1][1])],
+        },
+        "keyword": {
+            "status": kw_status, "query_text": query_text, "keyword_query": words, "error": error,
+            "candidates": [{"rank": rank, "chunk_id": cid, "score": float(row["score"])}
+                           for cid, (row, rank) in sorted(keyword_rows.items(), key=lambda kv: kv[1][1])],
+        },
+        "rrf": None,
+    })
+
+
+def _diag_record_rrf(diagnostics: dict, *, scored: list, vector_rows: dict, keyword_rows: dict,
+                     k: int, max_rrf: float, top_k: int) -> None:
+    """진단 전용: 정렬이 끝난 RRF 결과 전체(후보 모두)에 대해 두 목록의 순위와 점수를 기록한다."""
+    results = []
+    for pos, (rrf, row) in enumerate(scored, 1):
+        cid = row["chunk_id"]
+        results.append({
+            "rank": pos, "chunk_id": cid,
+            "vector_rank": vector_rows[cid][1] if cid in vector_rows else None,
+            "keyword_rank": keyword_rows[cid][1] if cid in keyword_rows else None,
+            "rrf_score": rrf, "rrf_normalized": round(min(rrf / max_rrf, 1.0), 3),
+            "in_top_k": pos <= top_k,
+        })
+    diagnostics["rrf"] = {"k": k, "max_rrf": max_rrf, "n_candidates": len(results), "results": results}
+
+
 def search(query_embedding: list[float], query_text: str = "", top_k: int = 5,
-           mode: str = "hybrid", include_chunk_id: bool = False) -> list[dict]:
+           mode: str = "hybrid", include_chunk_id: bool = False,
+           diagnostics: dict | None = None) -> list[dict]:
     """
     문서 검색.
 
@@ -93,6 +145,9 @@ def search(query_embedding: list[float], query_text: str = "", top_k: int = 5,
     mode="vector"       : 벡터 검색만 수행, 코사인 유사도 순으로 top_k 반환 (평가용)
 
     include_chunk_id=True 이면 각 결과에 "chunk_id"를 추가한다 (평가용, 기본 응답에는 영향 없음).
+
+    diagnostics 에 dict 를 넘기면(평가·진단용, 기본 None) 이 호출이 이미 가져온 Vector·Keyword 후보(각 top_k×3),
+    키워드 분기 상태, RRF 결합 과정을 그 dict 에 채운다. 쿼리·후보 수·정렬·반환값은 diagnostics 유무와 무관하게 같다.
     """
     if mode not in ("hybrid", "vector"):
         raise ValueError(f"지원하지 않는 검색 mode: {mode!r} (hybrid | vector)")
@@ -116,6 +171,7 @@ def search(query_embedding: list[float], query_text: str = "", top_k: int = 5,
 
         # ── 키워드 검색 (tsvector) ─────────────────────────────────
         keyword_rows = {}
+        keyword_error = None  # 진단용으로만 보관한다 (예외를 삼키고 벡터만 쓰는 기존 동작은 그대로)
         words = _build_keyword_query(query_text) if mode == "hybrid" and query_text.strip() else ""
         if words:
             try:
@@ -131,8 +187,13 @@ def search(query_embedding: list[float], query_text: str = "", top_k: int = 5,
                 """, (words, words, fetch))
 
                 keyword_rows = {r["chunk_id"]: (dict(r), i + 1) for i, r in enumerate(cur.fetchall())}
-            except Exception:
-                pass  # 키워드 파싱 실패 시 벡터만 사용
+            except Exception as exc:  # 키워드 파싱 실패 시 벡터만 사용
+                keyword_error = exc
+
+    if diagnostics is not None:
+        _diag_record_candidates(diagnostics, mode=mode, top_k=top_k, fetch=fetch, query_text=query_text,
+                                words=words, keyword_error=keyword_error,
+                                vector_rows=vector_rows, keyword_rows=keyword_rows)
 
     # ── Vector-only: 코사인 유사도 순(이미 정렬됨)으로 top_k 반환 ──
     if mode == "vector":
@@ -160,6 +221,10 @@ def search(query_embedding: list[float], query_text: str = "", top_k: int = 5,
     # all_ids 는 set 이라 순회 순서가 PYTHONHASHSEED 에 따라 달라지므로, 점수만으로 정렬하면
     # 동점 청크의 순서와 top_k 경계의 구성이 실행마다 바뀐다.
     scored.sort(key=lambda x: (-x[0], x[1]["filename"], x[1]["chunk_index"], x[1]["chunk_id"]))
+
+    if diagnostics is not None:
+        _diag_record_rrf(diagnostics, scored=scored, vector_rows=vector_rows, keyword_rows=keyword_rows,
+                         k=k, max_rrf=max_rrf, top_k=top_k)
 
     # RRF 점수를 0~1로 정규화 — 벡터+키워드 양쪽 1위면 1.0
     return [
