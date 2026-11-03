@@ -194,6 +194,7 @@ macro 평균, 5문항, 같은 저장 순위를 두 정답 기준으로 채점. �
 - [improvement-history.md](improvement-history.md) — 문제 발견·해결 이력 (RI-001 ~ RI-011)
 - [experiments/RI-011-E1-gt-v2-30q-provisional-baseline.md](experiments/RI-011-E1-gt-v2-30q-provisional-baseline.md) — 30문항 GT v2 잠정 Baseline
 - [gt-v2-construction-and-criteria.md](gt-v2-construction-and-criteria.md) — GT v2 구축 과정·판정 기준·분포·한계 (잠정)
+- [weekly-retrospective-2026-10-26.md](weekly-retrospective-2026-10-26.md) — 2026-10-26~11-03 주간 회고 (계획 대비 달성도, 단계별 이야기, 의사결정 기록)
 - [experiments/RI-003-E1-search-diagnostics-q009-q029.md](experiments/RI-003-E1-search-diagnostics-q009-q029.md) · [E2 재현 검증](experiments/RI-003-E2-offline-rrf-reproduction-30q.md) · [E3 가중치](experiments/RI-003-E3-rrf-weights-offline.md) · [E4 k값](experiments/RI-003-E4-rrf-k-offline.md)
 - [results/README.md](results/README.md) — 30문항 질문별 지표 CSV/JSON (Baseline, 가중치, k)와 원본 대조 검증
 - [experiments/README.md](experiments/README.md) — 실험 문서 작성 규칙과 목록
